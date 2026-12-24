@@ -19,7 +19,7 @@
 static constexpr size_t QUEUE_CAPACITY = 65536u;
 using Queue = SPSCQueue<Order, QUEUE_CAPACITY>;
 
-using Clock = std::chrono::high_resolution_clock;
+using Clock = std::chrono::steady_clock;
 
 // ---------------------------------------------------------------------------
 // Result

@@ -36,7 +36,7 @@
 //   - seq_cst → acq/rel: 5-10x
 // ---------------------------------------------------------------------------
 
-using Clock = std::chrono::high_resolution_clock;
+using Clock = std::chrono::steady_clock;
 
 static constexpr size_t QSIZE = 1024u;
 static constexpr size_t COUNT = 1'000'000u;

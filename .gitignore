@@ -1,4 +1,11 @@
 build/
-data/*.bin
+
+# Market data files are several GB each. Keep the folder, never its contents.
+data/*
+!data/.gitkeep
+
+# Personal editor settings
+.vscode/settings.json
+
 *.o
 *.a
