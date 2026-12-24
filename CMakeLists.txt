@@ -5,7 +5,20 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-add_compile_options(-O2 -Wall -Wextra -Wpedantic -Werror)
+# Optimise by default; the build type sets the level (Release is -O3).
+if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
+    set(CMAKE_BUILD_TYPE Release CACHE STRING "Build type" FORCE)
+endif()
+
+add_compile_options(-Wall -Wextra -Wpedantic -Werror)
+
+# Runtime error checkers, e.g. "address,undefined" or "thread".
+set(ENGINE_SANITIZE "" CACHE STRING "Sanitizers to build with")
+if(ENGINE_SANITIZE)
+    add_compile_options(-fsanitize=${ENGINE_SANITIZE} -fno-sanitize-recover=all
+                        -fno-omit-frame-pointer)
+    add_link_options(-fsanitize=${ENGINE_SANITIZE})
+endif()
 
 # ---------------------------------------------------------------------------
 # Core engine library
@@ -28,6 +41,7 @@ target_link_libraries(matching_engine PRIVATE engine)
 # ---------------------------------------------------------------------------
 # Tests
 # ---------------------------------------------------------------------------
+enable_testing()
 find_package(GTest REQUIRED)
 add_executable(tests
     tests/test_order_book.cpp
