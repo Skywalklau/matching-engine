@@ -19,7 +19,7 @@
 // while exercising the full matching hot path on every other order.
 // ---------------------------------------------------------------------------
 
-using Clock = std::chrono::high_resolution_clock;
+using Clock = std::chrono::steady_clock;
 
 // Xorshift64 — fast, deterministic, no stdlib overhead.
 struct RNG {
